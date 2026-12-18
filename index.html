@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dentolyn Dental Clinic | Médéa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #0b192c;
+      --muted: #52637a;
+      --teal: #0b7a75;
+      --teal-deep: #075753;
+      --teal-soft: #e6f4f3;
+      --gold: #d49b27;
+      --border: rgba(11, 25, 44, 0.1);
+      --shadow: 0 24px 60px -20px rgba(11, 25, 44, 0.14);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body { font-family: "Cairo", system-ui, sans-serif; }
+
+    bdi, .ltr-lock {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .font-display { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.025em; }
+    html[dir="rtl"] .font-display { font-family: "Cairo", sans-serif; letter-spacing: 0; }
+
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(11, 122, 117, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(212, 155, 39, 0.11), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(11, 122, 117, 0.08), transparent 45%);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(246, 248, 247, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--teal), var(--teal-deep));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 10px 24px -8px rgba(11, 122, 117, 0.55);
+    }
+    .brand-name { font-weight: 800; font-size: 1.05rem; line-height: 1.1; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; color: inherit; }
+    .nav-links a:hover { color: var(--teal); }
+
+    .controls { display: flex; align-items: center; gap: 0.5rem; }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active { background: var(--ink); color: #fff; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.45rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+      color: #fff;
+      box-shadow: 0 14px 28px -10px rgba(11, 122, 117, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+      box-shadow: 0 14px 28px -10px rgba(22, 163, 74, 0.45);
+    }
+    .btn-whatsapp:hover { transform: translateY(-2px); background: #15803d; }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 6px 18px -10px rgba(11, 25, 44, 0.12);
+    }
+    .pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+    }
+
+    .hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.85rem); line-height: 1.06; margin-bottom: 1.15rem; }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero p.lead { font-size: 1.08rem; color: var(--muted); max-width: 560px; margin-bottom: 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 2.25rem; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .metric strong { display: block; font-size: 1.35rem; font-weight: 800; color: var(--ink); }
+    .metric span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .showcase {
+      background: var(--ink);
+      color: #fff;
+      border-radius: 28px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .showcase::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.35), transparent 70%);
+      top: -80px;
+      right: -80px;
+    }
+    .showcase-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem; position: relative; }
+    .rating-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .rating-chip span { color: #fbbf24; }
+
+    .chair-photo-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 1.15rem;
+      aspect-ratio: 4 / 3;
+      cursor: zoom-in;
+    }
+    .chair-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .chair-photo-wrap:hover img { transform: scale(1.04); }
+    .chair-caption {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 0.7rem 0.95rem;
+      background: linear-gradient(to top, rgba(11, 25, 44, 0.88), transparent);
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .live-rows { display: grid; gap: 0.75rem; font-size: 0.9rem; }
+    .live-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .live-row small { color: #94a3b8; display: block; font-size: 0.76rem; }
+
+    section { padding: 4.5rem 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+    .section-head h2 { font-size: clamp(1.85rem, 3.2vw, 2.6rem); line-height: 1.12; }
+    .section-head p { color: var(--muted); max-width: 480px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .gallery-main {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-side {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tab-btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: 0 12px 30px -20px rgba(11, 25, 44, 0.12);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(11, 122, 117, 0.35); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .badge-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+      background: var(--teal-soft);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; }
+
+    .standards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .step-num { font-size: 0.8rem; font-weight: 800; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.75rem; }
+    .quote-ar { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .quote-en { color: var(--muted); font-style: italic; font-size: 0.92rem; margin-bottom: 1rem; }
+    .author { font-weight: 700; font-size: 0.92rem; }
+    .author span { color: var(--muted); font-weight: 500; }
+
+    .booking-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.75rem; align-items: start; }
+    .map-frame { width: 100%; height: 290px; border: 0; border-radius: 18px; margin-top: 1.15rem; background: #e2e8f0; }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.38rem; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.78rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    input[type="tel"] { direction: ltr; unicode-bidi: isolate; text-align: start; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); background: #fff; }
+
+    .toast {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: var(--teal-soft);
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .faq-list { display: grid; gap: 0.8rem; max-width: 820px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem 1.35rem; }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details p { color: var(--muted); margin-top: 0.75rem; font-size: 0.94rem; }
+
+    .wa-float {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #16a34a;
+      color: #fff;
+      padding: 0.82rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 18px 36px -10px rgba(22, 163, 74, 0.6);
+    }
+
+    /* Lightbox */
+    dialog.lightbox {
+      margin: auto;
+      border: none;
+      border-radius: 22px;
+      padding: 0;
+      max-width: min(92vw, 720px);
+      background: var(--ink);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+    }
+    dialog.lightbox::backdrop { background: rgba(11, 25, 44, 0.72); backdrop-filter: blur(6px); }
+    dialog.lightbox img { width: 100%; height: auto; display: block; }
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(11, 25, 44, 0.8);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    footer { background: var(--ink); color: #cbd5e1; padding: 2.5rem 0; margin-top: 2rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 0.9rem; }
+
+    @media (max-width: 920px) {
+      .hero-grid, .booking-grid, .standards-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) { .field-row, .metrics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="mesh-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 3c-3.5 0-6 2.2-6 5.5 0 2.5 1.1 4.2 1.8 7.5.5 2.4.9 5 2.4 5 1.2 0 1.4-2.5 1.8-4.2.4 1.7.6 4.2 1.8 4.2 1.5 0 1.9-2.6 2.4-5 .7-3.3 1.8-5 1.8-7.5C18 5.2 15.5 3 12 3Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Dentolyn</div>
+          <div class="brand-sub" data-i18n="brandSub">Dental Clinic · Médéa</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#gallery" data-i18n="navGallery">Clinic Room</a>
+        <a href="#services" data-i18n="navServices">Treatments</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a href="#booking" data-i18n="navBooking">Book Visit</a>
+      </nav>
+
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">عربي</button>
+        </div>
+        <button class="icon-btn" id="soundToggle" title="Toggle subtle UI sound" aria-pressed="true">🔊</button>
+        <a href="tel:0797141253" class="btn btn-primary" style="padding:0.55rem 1rem;font-size:0.85rem;"><bdi>0797 14 12 53</bdi></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="dot"></span>
+            <span data-i18n="heroBadge">Open Daily · Closes 5:00 PM · FNPOS Médéa</span>
+          </div>
+          <h1 class="font-display" data-i18n-html="heroTitle">
+            Precision dentistry, <em>calmly</em> crafted.
+          </h1>
+          <p class="lead" data-i18n="heroLead">
+            Dentolyn Dental Clinic brings hospital-grade sterilization, gentle diagnostics, and natural aesthetics to FNPOS Médéa.
+          </p>
+          <div class="hero-cta">
+            <a href="#booking" class="btn btn-primary" data-i18n="ctaBook">Reserve Appointment</a>
+            <a href="https://wa.me/213797141253?text=Bonjour%20Dentolyn%20Dental%20Clinic%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener" class="btn btn-whatsapp" data-i18n="ctaWhatsApp">WhatsApp Booking</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=7P7X%2BW4+M%C3%A9d%C3%A9a" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="ctaMap">Directions</a>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <strong><bdi>5.0 / 5.0</bdi></strong>
+              <span data-i18n="mRating">Google Maps Rating</span>
+            </div>
+            <div class="metric">
+              <strong><bdi>100%</bdi></strong>
+              <span data-i18n="mSterile">Autoclave Protocol</span>
+            </div>
+            <div class="metric">
+              <strong><bdi>0797 14 12 53</bdi></strong>
+              <span data-i18n="mLine">Direct Clinic Line</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="showcase" aria-label="Clinic overview">
+          <div class="showcase-top">
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.12em;color:#99f6e4;font-weight:700;">Dentolyn Suite</div>
+              <div style="font-size:1.15rem;font-weight:700;">FNPOS Médéa</div>
+            </div>
+            <div class="rating-chip"><span>★★★★★</span> <bdi>5.0 (2)</bdi></div>
+          </div>
+
+          <div class="chair-photo-wrap" onclick="openLightbox()">
+            <img
+              src="https://lh3.googleusercontent.com/p/AL4_8WiKRs146rb1w-ZNioWU6clnL4DvqZPgvP2QAyVcVDK2C034K8EvRDuFIcW6pYrukjzBmYx6nVIJjNbM38qSfiv1jGQRwGtO61sfZ2LBf3nA1fZT5EkYQ7xBqlPNpjZG8dTam7YSsQ=w408-h544-k-no"
+              alt="Dentolyn Dental Clinic modern blue dental chair, LED operating light, digital monitor, and clean cabinets"
+            />
+            <div class="chair-caption">
+              <span data-i18n="photoCaption">Treatment Room · FNPOS Médéa</span>
+              <span>🔍</span>
+            </div>
+          </div>
+
+          <div class="live-rows">
+            <div class="live-row">
+              <div>
+                <strong data-i18n="hoursLabel">Daily Hours</strong>
+                <small data-i18n="hoursVal">Open · Closes at 5:00 PM</small>
+              </div>
+              <span style="color:#4ade80;font-weight:700;font-size:0.82rem;">● ACTIVE</span>
+            </div>
+            <div class="live-row">
+              <div>
+                <strong data-i18n="quoteLabel">Patient Feedback</strong>
+                <small>« احترافية و اتقان » · Mahdi Madani</small>
+              </div>
+              <span style="color:#fbbf24;font-weight:700;"><bdi>5.0 ★</bdi></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="font-display" data-i18n="galTitle">Inside the Clinic</h2>
+            <p data-i18n="galSub">A calm, brightly lit operatory equipped with digital monitoring, ergonomic seating, and organized cabinetry.</p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-main" onclick="openLightbox()">
+            <img
+              src="https://lh3.googleusercontent.com/p/AL4_8WiKRs146rb1w-ZNioWU6clnL4DvqZPgvP2QAyVcVDK2C034K8EvRDuFIcW6pYrukjzBmYx6nVIJjNbM38qSfiv1jGQRwGtO61sfZ2LBf3nA1fZT5EkYQ7xBqlPNpjZG8dTam7YSsQ=w408-h544-k-no"
+              alt="Dentolyn Dental Clinic treatment room interior"
+            />
+          </div>
+          <div class="gallery-side">
+            <div class="card">
+              <div class="step-num">EQUIPMENT</div>
+              <h3 data-i18n="gal1Title">Chairside Digital Display</h3>
+              <p data-i18n="gal1Desc">Integrated delivery unit, overhead LED lamp, and clear visual explanations during exams.</p>
+            </div>
+            <div class="card">
+              <div class="step-num">HYGIENE</div>
+              <h3 data-i18n="gal2Title">Clean Prep & Storage</h3>
+              <p data-i18n="gal2Desc">Bright white cabinetry, wall mirror visibility, and organized clinical supplies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="font-display" data-i18n="srvTitle">Clinical & Aesthetic Care</h2>
+            <p data-i18n="srvSub">Filter treatments and click any card to pre-fill your appointment request.</p>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-filter="all" data-i18n="tabAll">All</button>
+            <button class="tab-btn" data-filter="preventive" data-i18n="tabPrev">Preventive</button>
+            <button class="tab-btn" data-filter="cosmetic" data-i18n="tabCosm">Aesthetics</button>
+            <button class="tab-btn" data-filter="restorative" data-i18n="tabRest">Restorative</button>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section id="standards">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="font-display" data-i18n="stdTitle">The Dentolyn Standard</h2>
+            <p data-i18n="stdSub">Built for anxious first-timers and families seeking predictable results.</p>
+          </div>
+        </div>
+        <div class="standards-grid">
+          <div class="card">
+            <div class="step-num">01 · CLARITY</div>
+            <h3 data-i18n="std1Title">Transparent Treatment Plans</h3>
+            <p data-i18n="std1Desc">Clear findings, honest options, and zero surprise procedures before any chair work begins.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">02 · HYGIENE</div>
+            <h3 data-i18n="std2Title">Sealed Sterilization</h3>
+            <p data-i18n="std2Desc">Instrument pouches, tracked autoclave cycles, and single-use barriers at every station.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">03 · COMFORT</div>
+            <h3 data-i18n="std3Title">Gentle Anesthesia</h3>
+            <p data-i18n="std3Desc">Paced techniques and calm communication designed to keep sensitivity to a minimum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="font-display" data-i18n="revTitle">Verified Google Reviews</h2>
+            <p data-i18n="revSub">5.0 average rating from patients in Médéa.</p>
+          </div>
+        </div>
+        <div class="reviews-grid">
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <div class="quote-ar" dir="rtl">« احترافية و اتقان »</div>
+            <div class="quote-en">“Professionalism and mastery.”</div>
+            <div class="author">Mahdi Madani <span>· Google Maps</span></div>
+          </article>
+          <article class="card">
+            <div class="stars">★★★★★</div>
+            <div class="quote-ar">“The Best ♥️”</div>
+            <div class="quote-en">Consistent, welcoming care.</div>
+            <div class="author">Mah Moud <span>· Google Maps</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container booking-grid">
+        <div class="card" style="padding:2rem;">
+          <h2 class="font-display" style="font-size:1.9rem;margin-bottom:0.5rem;" data-i18n="locTitle">Find Us in Médéa</h2>
+          <p style="color:var(--muted);margin-bottom:1rem;" data-i18n="locSub">Located in FNPOS Médéa. Call or message to confirm your chair time.</p>
+          <p><strong>📍</strong> FNPOS Médéa · Plus Code <bdi>7P7X+W4 Médéa</bdi></p>
+          <p><strong>📞</strong> <a href="tel:0797141253" style="color:var(--teal);font-weight:700;"><bdi>0797 14 12 53</bdi></a></p>
+          <p><strong>🕒</strong> <span data-i18n="hoursVal">Open · Closes at 5:00 PM</span></p>
+          <iframe
+            class="map-frame"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Dentolyn+Dental+Clinic+Medea+Algeria&output=embed"
+            title="Dentolyn Dental Clinic Map">
+          </iframe>
+        </div>
+
+        <form class="form-card" id="bookingForm">
+          <h2 class="font-display" style="font-size:1.9rem;margin-bottom:0.4rem;" data-i18n="formTitle">Book Your Visit</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:1.25rem;" data-i18n="formSub">Send directly via WhatsApp for fastest confirmation.</p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="patientName" data-i18n="lblName">Full Name</label>
+              <input id="patientName" type="text" required placeholder="Yasmine B." />
+            </div>
+            <div class="field">
+              <label for="patientPhone" data-i18n="lblPhone">Phone / WhatsApp</label>
+              <input id="patientPhone" type="tel" required placeholder="07XX XX XX XX" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="serviceSelect" data-i18n="lblService">Treatment</label>
+              <select id="serviceSelect"></select>
+            </div>
+            <div class="field">
+              <label for="preferredDate" data-i18n="lblDate">Preferred Day</label>
+              <input id="preferredDate" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes" data-i18n="lblNotes">Symptoms or Notes</label>
+            <textarea id="notes" rows="3" placeholder="Sensitivity, checkup, whitening..."></textarea>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+            <button type="submit" class="btn btn-whatsapp" style="flex:1;" data-i18n="sendWa">Send on WhatsApp</button>
+            <a href="tel:0797141253" class="btn btn-ghost" data-i18n="callBtn">Call Clinic</a>
+          </div>
+          <div class="toast" id="toast"></div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="font-display" style="font-size:2rem;margin-bottom:1.25rem;" data-i18n="faqTitle">Quick Answers</h2>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="faq1Q">Where is Dentolyn Dental Clinic located?</summary>
+            <p data-i18n-html="faq1A">In FNPOS Médéa, Algeria (Google Maps Plus Code: <bdi>7P7X+W4 Médéa</bdi>). Tap Directions above to open navigation.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">What are your hours and how do I book?</summary>
+            <p data-i18n-html="faq2A">The clinic is open daily until 5:00 PM. Use the WhatsApp booking form or call <bdi>0797 14 12 53</bdi> directly.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">Do you treat urgent tooth pain?</summary>
+            <p data-i18n="faq3A">Yes—mention “Urgent Pain” in the booking form or call right away so we can prioritize same-day relief when available.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Close">✕</button>
+    <img
+      src="https://lh3.googleusercontent.com/p/AL4_8WiKRs146rb1w-ZNioWU6clnL4DvqZPgvP2QAyVcVDK2C034K8EvRDuFIcW6pYrukjzBmYx6nVIJjNbM38qSfiv1jGQRwGtO61sfZ2LBf3nA1fZT5EkYQ7xBqlPNpjZG8dTam7YSsQ=w408-h544-k-no"
+      alt="Dentolyn Dental Clinic treatment room"
+    />
+  </dialog>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Dentolyn Dental Clinic</strong> · FNPOS Médéa, Algeria</div>
+      <div><a href="tel:0797141253" style="color:#5eead4;font-weight:700;"><bdi>0797 14 12 53</bdi></a> · © 2026</div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/213797141253?text=Bonjour%20Dentolyn%20Dental%20Clinic%2C%20je%20souhaite%20prendre%20rendez-vous." target="_blank" rel="noopener">
+    <span>💬</span> <span data-i18n="waFloat">WhatsApp</span>
+  </a>
+
+  <script>
+    const SERVICES = [
+      { cat: "preventive", tag: "Preventive", en: ["Diagnostic Exam & Scaling", "Thorough checkup, ultrasonic cleaning, and enamel polishing."], fr: ["Bilan & Détartrage", "Examen complet, détartrage ultrasonique et polissage."], ar: ["فحص وتنظيف الجير", "فحص شامل وإزالة الجير بالموجات فوق الصوتية وتلميع المينا."] },
+      { cat: "cosmetic", tag: "Aesthetics", en: ["LED Teeth Whitening", "Controlled shade lifting for brighter, natural-looking smiles."], fr: ["Blanchiment Dentaire", "Éclaircissement contrôlé pour un sourire naturel et lumineux."], ar: ["تبييض الأسنان", "تفتيح آمن ومدروس لابتسامة طبيعية ومشرقة."] },
+      { cat: "restorative", tag: "Restorative", en: ["Tooth-Colored Fillings & Crowns", "Durable composite restorations and custom crowns matched to your shade."], fr: ["Soins & Couronnes", "Obturations esthétiques et couronnes adaptées à votre teinte."], ar: ["حشوات وتيجان تجميلية", "حشوات متينة وتيجان مطابقة للون أسنانك الطبيعي."] },
+      { cat: "restorative", tag: "Endodontics", en: ["Gentle Root Canal Therapy", "Focused pain relief and canal disinfection to save natural teeth."], fr: ["Traitement Canalaire", "Soulagement ciblé et désinfection pour préserver la dent."], ar: ["علاج الجذور والعصب", "تسكين للألم وتعقيم دقيق للحفاظ على السن الطبيعي."] }
+    ];
+
+    const I18N = {
+      en: {
+        brandSub: "Dental Clinic · Médéa",
+        navGallery: "Clinic Room", navServices: "Treatments", navReviews: "Reviews", navBooking: "Book Visit",
+        heroBadge: "Open Daily · Closes 5:00 PM · FNPOS Médéa",
+        heroTitle: 'Precision dentistry, <em>calmly</em> crafted.',
+        heroLead: "Dentolyn Dental Clinic brings hospital-grade sterilization, gentle diagnostics, and natural aesthetics to FNPOS Médéa.",
+        ctaBook: "Reserve Appointment", ctaWhatsApp: "WhatsApp Booking", ctaMap: "Directions",
+        mRating: "Google Maps Rating", mSterile: "Autoclave Protocol", mLine: "Direct Clinic Line",
+        photoCaption: "Treatment Room · FNPOS Médéa",
+        galTitle: "Inside the Clinic", galSub: "A calm, brightly lit operatory equipped with digital monitoring, ergonomic seating, and organized cabinetry.",
+        gal1Title: "Chairside Digital Display", gal1Desc: "Integrated delivery unit, overhead LED lamp, and clear visual explanations during exams.",
+        gal2Title: "Clean Prep & Storage", gal2Desc: "Bright white cabinetry, wall mirror visibility, and organized clinical supplies.",
+        hoursLabel: "Daily Hours", hoursVal: "Open · Closes at 5:00 PM", quoteLabel: "Patient Feedback",
+        srvTitle: "Clinical & Aesthetic Care", srvSub: "Filter treatments and click any card to pre-fill your appointment request.",
+        tabAll: "All", tabPrev: "Preventive", tabCosm: "Aesthetics", tabRest: "Restorative",
+        stdTitle: "The Dentolyn Standard", stdSub: "Built for anxious first-timers and families seeking predictable results.",
+        std1Title: "Transparent Treatment Plans", std1Desc: "Clear findings, honest options, and zero surprise procedures before any chair work begins.",
+        std2Title: "Sealed Sterilization", std2Desc: "Instrument pouches, tracked autoclave cycles, and single-use barriers at every station.",
+        std3Title: "Gentle Anesthesia", std3Desc: "Paced techniques and calm communication designed to keep sensitivity to a minimum.",
+        revTitle: "Verified Google Reviews", revSub: "5.0 average rating from patients in Médéa.",
+        locTitle: "Find Us in Médéa", locSub: "Located in FNPOS Médéa. Call or message to confirm your chair time.",
+        formTitle: "Book Your Visit", formSub: "Send directly via WhatsApp for fastest confirmation.",
+        lblName: "Full Name", lblPhone: "Phone / WhatsApp", lblService: "Treatment", lblDate: "Preferred Day", lblNotes: "Symptoms or Notes",
+        sendWa: "Send on WhatsApp", callBtn: "Call Clinic", waFloat: "WhatsApp",
+        faqTitle: "Quick Answers",
+        faq1Q: "Where is Dentolyn Dental Clinic located?", faq1A: 'In FNPOS Médéa, Algeria (Google Maps Plus Code: <bdi>7P7X+W4 Médéa</bdi>). Tap Directions above to open navigation.',
+        faq2Q: "What are your hours and how do I book?", faq2A: 'The clinic is open daily until 5:00 PM. Use the WhatsApp booking form or call <bdi>0797 14 12 53</bdi> directly.',
+        faq3Q: "Do you treat urgent tooth pain?", faq3A: "Yes—mention “Urgent Pain” in the booking form or call right away so we can prioritize same-day relief when available."
+      },
+      fr: {
+        brandSub: "Clinique Dentaire · Médéa",
+        navGallery: "Salle de Soins", navServices: "Soins", navReviews: "Avis", navBooking: "Rendez-vous",
+        heroBadge: "Ouvert · Ferme à 17h00 · FNPOS Médéa",
+        heroTitle: 'Dentisterie de précision, <em>en toute sérénité</em>.',
+        heroLead: "Dentolyn Dental Clinic allie stérilisation rigoureuse, diagnostic doux et esthétique naturelle à FNPOS Médéa.",
+        ctaBook: "Prendre Rendez-vous", ctaWhatsApp: "Réserver WhatsApp", ctaMap: "Itinéraire",
+        mRating: "Note Google Maps", mSterile: "Protocole Autoclave", mLine: "Ligne Directe",
+        photoCaption: "Salle de Soins · FNPOS Médéa",
+        galTitle: "À l'Intérieur de la Clinique", galSub: "Un espace lumineux et calme équipé d'un écran de contrôle, d'un fauteuil ergonomique et de rangements dédiés.",
+        gal1Title: "Affichage Numérique", gal1Desc: "Fauteuil intégré, scialytique LED et explications visuelles claires lors des consultations.",
+        gal2Title: "Préparation & Hygiène", gal2Desc: "Mobilier blanc propre, miroir mural et matériel clinique organisé.",
+        hoursLabel: "Horaires", hoursVal: "Ouvert · Ferme à 17h00", quoteLabel: "Avis Patients",
+        srvTitle: "Soins Cliniques & Esthétiques", srvSub: "Filtrez les soins et cliquez sur une carte pour pré-remplir votre demande.",
+        tabAll: "Tout", tabPrev: "Prévention", tabCosm: "Esthétique", tabRest: "Restaurateur",
+        stdTitle: "Le Standard Dentolyn", stdSub: "Conçu pour les patients exigeants et les familles.",
+        std1Title: "Plans de Traitement Clairs", std1Desc: "Diagnostic précis, options transparentes et aucune surprise avant de commencer.",
+        std2Title: "Stérilisation Traçable", std2Desc: "Sachets scellés, cycles d'autoclave contrôlés et barrières à usage unique.",
+        std3Title: "Anesthésie Douce", std3Desc: "Gestes maîtrisés et écoute attentive pour limiter l'inconfort.",
+        revTitle: "Avis Google Vérifiés", revSub: "Moyenne de 5,0 à Médéa.",
+        locTitle: "Nous Trouver à Médéa", locSub: "Situé à FNPOS Médéa. Appelez ou écrivez pour confirmer.",
+        formTitle: "Demander un Rendez-vous", formSub: "Envoi direct sur WhatsApp pour une réponse rapide.",
+        lblName: "Nom complet", lblPhone: "Téléphone / WhatsApp", lblService: "Soin", lblDate: "Jour souhaité", lblNotes: "Symptômes ou notes",
+        sendWa: "Envoyer sur WhatsApp", callBtn: "Appeler", waFloat: "WhatsApp",
+        faqTitle: "Questions Fréquentes",
+        faq1Q: "Où se situe Dentolyn Dental Clinic ?", faq1A: 'À FNPOS Médéa, Algérie (Plus Code : <bdi>7P7X+W4 Médéa</bdi>).',
+        faq2Q: "Quels sont les horaires et comment réserver ?", faq2A: 'Ouvert jusqu\'à 17h00. Réservez via WhatsApp ou appelez le <bdi>0797 14 12 53</bdi>.',
+        faq3Q: "Prenez-vous les urgences dentaires ?", faq3A: "Oui, indiquez « Urgence » dans le formulaire ou appelez directement."
+      },
+      ar: {
+        brandSub: "عيادة طب الأسنان · المدية",
+        navGallery: "غرفة العلاج", navServices: "العلاجات", navReviews: "الآراء", navBooking: "حجز موعد",
+        heroBadge: 'مفتوح · يغلق <bdi>17:00</bdi> · FNPOS المدية',
+        heroTitle: 'طب أسنان دقيق، <em>بهدوء وإتقان</em>.',
+        heroLead: "تجمع عيادة Dentolyn في FNPOS المدية بين التعقيم الصارم والتشخيص اللطيف والنتائج التجميلية الطبيعية.",
+        ctaBook: "احجز موعدك", ctaWhatsApp: "حجز واتساب", ctaMap: "الاتجاهات",
+        mRating: "تقييم خرائط جوجل", mSterile: "تعقيم أوتوكلاف", mLine: "الخط المباشر",
+        photoCaption: "غرفة العلاج · FNPOS المدية",
+        galTitle: "داخل العيادة", galSub: "غرفة علاج مريحة ومضاءة جيداً مزودة بشاشة عرض وكرسي مريح وخزائن منظمة.",
+        gal1Title: "شاشة وعرض رقمي", gal1Desc: "وحدة متكاملة وإضاءة LED واضحة لشرح الحالة للمراجع بكل سهولة.",
+        gal2Title: "تنظيم وتعقيم", gal2Desc: "خزائن بيضاء نظيفة ومرآة جدارية وترتيب دقيق للأدوات.",
+        hoursLabel: "أوقات العمل", hoursVal: 'مفتوح · يغلق <bdi>17:00</bdi>', quoteLabel: "رأي المراجعين",
+        srvTitle: "الخدمات العلاجية والتجميلية", srvSub: "اختر الفئة أو اضغط على أي خدمة لتعبئة طلب الموعد تلقائياً.",
+        tabAll: "الكل", tabPrev: "وقائي", tabCosm: "تجميلي", tabRest: "ترميمي",
+        stdTitle: "معيار Dentolyn", stdSub: "مصمم لراحة العائلات ومن يبحثون عن نتائج موثوقة.",
+        std1Title: "خطة علاج واضحة", std1Desc: "شرح صريح للحالة وخيارات واضحة قبل البدء بأي إجراء.",
+        std2Title: "تعقيم محكم", std2Desc: "أكياس معقمة ودورات أوتوكلاف مراقبة ومستلزمات فردية.",
+        std3Title: "تخدير لطيف", std3Desc: "تقنيات مدروسة لتقليل الحساسية والقلق قدر الإمكان.",
+        revTitle: "تقييمات جوجل", revSub: 'متوسط <bdi>5.0</bdi> في المدية.',
+        locTitle: "موقعنا في المدية", locSub: "FNPOS المدية · اتصل أو راسلنا لتأكيد الموعد.",
+        formTitle: "اطلب موعداً", formSub: "إرسال مباشر عبر واتساب لتأكيد أسرع.",
+        lblName: "الاسم الكامل", lblPhone: "الهاتف / واتساب", lblService: "الخدمة", lblDate: "اليوم المفضل", lblNotes: "ملاحظات أو أعراض",
+        sendWa: "إرسال عبر واتساب", callBtn: "اتصال", waFloat: "واتساب",
+        faqTitle: "أسئلة شائعة",
+        faq1Q: "أين تقع عيادة Dentolyn؟", faq1A: 'في FNPOS المدية، الجزائر (Plus Code: <bdi>7P7X+W4 Médéa</bdi>).',
+        faq2Q: "ما هي أوقات العمل وكيفية الحجز؟", faq2A: 'تفتح العيادة حتى <bdi>17:00</bdi>. احجز عبر واتساب أو اتصل على <bdi>0797 14 12 53</bdi>.',
+        faq3Q: "هل تستقبلون حالات الألم الطارئة؟", faq3A: "نعم، اذكر «طوارئ» في النموذج أو اتصل مباشرة."
+      }
+    };
+
+    let lang = "en";
+    let filter = "all";
+    let soundOn = true;
+
+    function openLightbox() { document.getElementById("lightbox").showModal(); }
+    function closeLightbox() { document.getElementById("lightbox").close(); }
+
+    function chime(freq = 640) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.03, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.13);
+      } catch (_) {}
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      const select = document.getElementById("serviceSelect");
+      const visible = SERVICES.filter(s => filter === "all" || s.cat === filter);
+
+      grid.innerHTML = visible.map(s => {
+        const [title, desc] = s[lang];
+        return `
+          <article class="card" style="cursor:pointer;" onclick="pickService('${title.replace(/'/g, "\\'")}')">
+            <div class="card-top">
+              <span class="badge-tag">${s.tag}</span>
+              <span style="color:var(--teal);font-weight:700;font-size:0.85rem;">+</span>
+            </div>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </article>
+        `;
+      }).join("");
+
+      const currentVal = select.value;
+      select.innerHTML = SERVICES.map(s => `<option value="${s[lang][0]}">${s[lang][0]}</option>`).join("")
+        + `<option value="Urgent Pain / Emergency">Urgent Pain / Emergency</option>`;
+      if (currentVal) select.value = currentVal;
+    }
+
+    window.pickService = function (name) {
+      chime(720);
+      document.getElementById("serviceSelect").value = name;
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    };
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      document.documentElement.lang = nextLang;
+      document.documentElement.dir = nextLang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === nextLang));
+
+      const dict = I18N[nextLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const k = el.dataset.i18nHtml;
+        if (dict[k]) el.innerHTML = dict[k];
+      });
+      renderServices();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => { chime(680); applyLang(btn.dataset.lang); });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        chime(580);
+        filter = btn.dataset.filter;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderServices();
+      });
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", function () {
+      soundOn = !soundOn;
+      this.textContent = soundOn ? "🔊" : "🔇";
+      this.setAttribute("aria-pressed", String(soundOn));
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      chime(880);
+      const name = document.getElementById("patientName").value.trim();
+      const phone = document.getElementById("patientPhone").value.trim();
+      const service = document.getElementById("serviceSelect").value;
+      const day = document.getElementById("preferredDate").value || "Flexible";
+      const notes = document.getElementById("notes").value.trim();
+
+      const LRM = "\u200E";
+      const msg = encodeURIComponent(
+        `Dentolyn Dental Clinic Booking\nName: ${name}\nPhone: ${LRM}${phone}${LRM}\nService: ${service}\nDay: ${LRM}${day}${LRM}\nNotes: ${notes || "-"}`
+      );
+      window.open(`https://wa.me/213797141253?text=${msg}`, "_blank", "noopener");
+
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      toast.innerHTML = `WhatsApp draft ready for ${name}. If it didn't open, call <bdi>0797 14 12 53</bdi>.`;
+    });
+
+    renderServices();
+  </script>
+</body>
+</html>
